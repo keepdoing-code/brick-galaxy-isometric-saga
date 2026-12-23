@@ -1,0 +1,10 @@
+# Godot generated files
+.godot/
+# Local editor installation
+tools-godot/
+# macOS
+.DS_Store
+# Exported builds
+exports/
+*.app
+*.gba
