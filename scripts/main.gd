@@ -63,9 +63,12 @@ func _draw() -> void:
 	draw_rect(Rect2(355, 145, 22, 38), Color("#59636b"))
 	draw_circle(Vector2(366, 153), 4, Color("#50d5ff") if not terminal_open else Color("#65ed8b"))
 	draw_string(ThemeDB.fallback_font, Vector2(337, 198), "ТЕРМИНАЛ", HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color.WHITE)
-	# Синяя линия маршрута
-	draw_line(player, Vector2(366,153), Color("#39a9ff"), 2)
-	draw_line(Vector2(366,153), Vector2(415,225), Color("#39a9ff"), 2)
+	# Рекомендуемый маршрут: отдельные короткие стрелки, а не линия от героя
+	draw_line(Vector2(255, 180), Vector2(285, 165), Color("#39a9ff"), 2)
+	draw_line(Vector2(285, 165), Vector2(315, 155), Color("#39a9ff"), 2)
+	draw_colored_polygon(PackedVector2Array([Vector2(315,155), Vector2(306,151), Vector2(309,160)]), Color("#39a9ff"))
+	draw_line(Vector2(377, 180), Vector2(401, 210), Color("#39a9ff"), 2)
+	draw_colored_polygon(PackedVector2Array([Vector2(401,210), Vector2(393,204), Vector2(395,214)]), Color("#39a9ff"))
 	# Монеты
 	for coin in coin_spots:
 		draw_circle(coin + Vector2(0, sin(pulse * 3.0 + coin.x) * 2), 6, Color("#f5d33d"))
